@@ -1,0 +1,3 @@
+# Design - Skill Sem Dono
+
+Identidade propria: etiqueta de pacote pardo com carimbo de dono desconhecido. Paleta #f4efe6, #4b2e83, #c73e3a; tipografia Georgia, 'Times New Roman', serif nos titulos e Verdana, Geneva, sans-serif no texto; layout lateral, raio 0.45rem. Nunca paleta da consultoria, nunca molde generico: a assinatura visual nasce do objeto do dominio (Etiqueta de pacote sem remetente com selo de dono desconhecido). Estados completos: vazio, erro, carregando, sucesso e salvo. Alvos de toque de pelo menos 44 px, foco visivel, contraste conferido no gate visual, responsivo de 320 a 1920 px.

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skill Sem Dono - desktop que confere a referencia antes da instalacao</title>
+<meta name="description" content="Desktop local que le skills de agente, extrai cada referencia instalavel, aponta nome sem dono ou sem versao fixada e gera o relatorio com a correcao sugerida, sem executar nada da skill. Electron e demo web do mesmo nucleo.">
+<meta name="theme-color" content="#f4efe6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Skill Sem Dono">
+<meta property="og:description" content="Desktop local que le skills de agente, extrai cada referencia instalavel, aponta nome sem dono ou sem versao fixada e gera o relatorio com a correcao sugerida, sem executar nada da skill. Electron e demo web do mesmo nucleo.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Skill Sem Dono", "url": "https://manoelvictord.github.io/skill-sem-dono/", "description": "Desktop local que le skills de agente, extrai cada referencia instalavel, aponta nome sem dono ou sem versao fixada e gera o relatorio com a correcao sugerida, sem executar nada da skill. Electron e demo web do mesmo nucleo.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-lateral">
+<a class="skip-link" href="#conteudo">Pular para o conteudo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="assinatura" role="img" aria-label="Etiqueta de pacote sem remetente com selo de dono desconhecido">
+      <p class="assinatura-nome" aria-hidden="true">Skill Sem Dono</p>
+      <ul class="fatos" aria-hidden="true">
+        <li><strong>5.183</strong><span>skills com referencia sem dono</span></li>
+        <li><strong>2.692</strong><span>nomes registráveis por atacante</span></li>
+        <li><strong>15/12/2026</strong><span>Project Dibs, Bloom Security</span></li>
+      </ul>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">Desktop - 5.183 skills apontam para 2.692 nomes sem dono</p>
+      <h1>A skill manda instalar.<span>Quem e o dono do nome?</span></h1>
+      <p class="sub">Project Dibs, <strong>15/12/2026</strong>: <strong>5.183 skills</strong> apontam para <strong>2.692 nomes</strong> sem dono. Cole a skill e confira cada referencia antes que o agente instale codigo de atacante.</p>
+      <nav class="nav" aria-label="Navegacao principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir" class="titulo-secao">Cole a skill e confira as referencias</h2>
+    <form id="form-conferencia" novalidate>
+      <ol class="trilha">
+      <li class="passo-form"><label class="campo-texto" for="campo-skill">
+        <span><span class="passo-num">1</span> Texto da skill ou lista de referencias, uma por linha</span>
+        <textarea id="campo-skill" data-campo="skill" rows="6" placeholder="npm install pacote-exemplo@1.2.3"></textarea>
+      </label></li>
+      <li class="passo-form"><fieldset class="campo-opcoes">
+        <legend><span class="passo-num">2</span> De onde veio a skill?</legend>
+          <label class="opcao"><input type="radio" name="origem" data-campo="origem" value="terceiro"> Terceiro desconhecido</label>
+          <label class="opcao"><input type="radio" name="origem" data-campo="origem" value="equipe"> Equipe interna</label>
+          <label class="opcao"><input type="radio" name="origem" data-campo="origem" value="oficial"> Fonte oficial verificada</label>
+      </fieldset></li>
+      </ol>
+      <div class="acoes">
+        <button class="botao-principal" type="submit">Conferir referencias</button>
+        <button class="botao-secundario" type="button" id="botao-exemplo">Ver exemplo preenchido</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos" class="titulo-secao">Salvos neste aparelho</h2>
+    <p class="nota">Nada sai do aparelho. Exporte para guardar ou levar para outro navegador.</p>
+    <div id="lista-salvos"></div>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div class="acoes">
+      <button class="botao-secundario" type="button" id="exportar">Exportar JSON</button>
+      <label class="botao-secundario arquivo">Importar JSON<input id="importar" type="file" accept="application/json"></label>
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes" class="titulo-secao">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li>Bloom Security, Project Dibs, 15/12/2026: 5.183 skills de agente publicadas apontam para 2.692 nomes de pacote, repositorio, imagem ou dominio que ninguem registrou (conferido em 2026-12-15).</li>
+        <li>Referencia instalavel sem versao fixada puxa a versao mais nova na inicializacao, risco registrado em dezembro de 2026 no caso de servidor MCP malicioso (conferido em 2026-12-10).</li>
+    </ul>
+    <p class="nota">Analise estatica local do texto colado: nao executa skill, nao instala pacote e nao consulta registro em tempo real nesta demo. Nome marcado como conferir exige verificacao no registro oficial antes de instalar.</p>
+  </section>
+</main>
+<footer class="rodape"><p>Skill Sem Dono - ferramenta educativa, gratuita e local. Sem cadastro, sem senha, sem coleta.</p></footer>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
