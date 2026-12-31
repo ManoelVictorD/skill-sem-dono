@@ -7,7 +7,7 @@
   --espaco: clamp(1rem, 3vw, 2rem); --largura: 72rem;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fundo); color: var(--tinta); font-family: var(--fonte-texto); line-height: 1.55; }
+body { margin: 0; overflow-x: clip; background: var(--fundo); color: var(--tinta); font-family: var(--fonte-texto); line-height: 1.55; }
 .skip-link { position: absolute; left: -9999px; }
 .skip-link:focus { left: 1rem; top: 1rem; background: var(--superficie); padding: .6rem 1rem; z-index: 9; }
 .topo { background: linear-gradient(135deg, var(--destaque), var(--fundo)); border-bottom: .35rem solid var(--acento); }
