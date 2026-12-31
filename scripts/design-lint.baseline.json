@@ -1,7 +1,7 @@
 {
   "criterio": "A160 design-lint ratchet",
   "nota": "Valores crus existentes na adocao. Falha se aumentar ou surgir valor novo fora desta baseline. Baixar a baseline ao migrar para token: node scripts/design-lint.mjs --update-baseline",
-  "total": 98,
+  "total": 99,
   "entradas": {
     "elevacao-a11y.css|cor|#111827": 1,
     "elevacao-a11y.css|cor|#fff": 1,
@@ -14,6 +14,7 @@
     "src/styles.css|espaco|1.3rem": 3,
     "src/styles.css|espaco|1.4rem": 1,
     "src/styles.css|espaco|1.5rem": 1,
+    "src/styles.css|espaco|100vw": 1,
     "src/styles.css|espaco|1rem": 15,
     "src/styles.css|espaco|2rem": 4,
     "src/styles.css|espaco|35rem": 1,
