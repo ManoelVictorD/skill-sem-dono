@@ -2,7 +2,7 @@
   "description": "Desktop local que le skills de agente, extrai cada referencia instalavel, aponta nome sem dono ou sem versao fixada e gera o relatorio com a correcao sugerida, sem executar nada da skill. Electron e demo web do mesmo nucleo.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
