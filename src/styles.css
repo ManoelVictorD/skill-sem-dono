@@ -76,3 +76,7 @@ legend, .campo-texto > span { font-weight: 800; font-size: 1.08rem; margin-botto
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print { .nav, .acoes, #salvos, .toast { display: none !important; } body { background: #fff; } }
+
+.assinatura { max-width: 100%; overflow-wrap: anywhere; }
+.topo-grade, .coluna, .painel { max-width: 100vw; }
+@media (max-width: 760px) { .assinatura { box-shadow: none; } .topo-grade { padding: 1rem; } }
