@@ -69,7 +69,9 @@ legend, .campo-texto > span { font-weight: 800; font-size: 1.08rem; margin-botto
 .toast.visivel { transform: translate(-50%, 0); }
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 @media (max-width: 760px) {
-  .topo-grade { grid-template-columns: 1fr; }
+  /* Especificidade: body.layout-lateral .topo-grade (duas colunas)
+     vencia esta regra e espremia o texto para fora da tela em 320px. */
+  .topo-grade, body.layout-lateral .topo-grade, body.layout-faixa .topo-grade { grid-template-columns: minmax(0, 1fr); }
   body.layout-lateral .assinatura { order: 0; }
   .assinatura { transform: none; }
   .acoes > * { flex: 1 1 100%; justify-content: center; }
@@ -79,6 +81,8 @@ legend, .campo-texto > span { font-weight: 800; font-size: 1.08rem; margin-botto
 
 .assinatura { max-width: 100%; overflow-wrap: anywhere; }
 .topo-grade, .coluna, .painel { max-width: 100vw; }
+.topo-grade > *, .coluna > *, .metricas > * { min-width: 0; }
+.kicker, .topo-texto { overflow-wrap: anywhere; }
 @media (max-width: 760px) { .assinatura { box-shadow: none; } .topo-grade { padding: 1rem; } }
 
 /* Cores forcadas: a etiqueta de pacote continua dizendo quem nao tem
