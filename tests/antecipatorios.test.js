@@ -42,7 +42,6 @@ describe('antecipatorios das referencias', () => {
 
   it('golden: relatorio pronto de skill sem pin nao muda sem revisao', () => {
     const r = avaliar({ skill: 'npm install pacote-sem-pin', origem: 'oficial' });
-    expect(r.textoPronto).toContain('1 referencia(s) extraida(s), 1 sem versao fixada');
-    expect(r.textoPronto).toContain('5.183 skills, 2.692 nomes sem dono');
+    expect(r.textoPronto).toBe('Skill conferida sem executar: 1 referencia(s), 1 sem pin. Bloquear ate conferir dono e fixar versao. Contexto Project Dibs: 5.183 skills, 2.692 nomes sem dono.');
   });
 });
