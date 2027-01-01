@@ -4,13 +4,17 @@
     "src/main.js",
     "public/*.js",
     "scripts/*.mjs",
-    "tests/**/*.js"
+    "tests/**/*.js",
+    "electron/main.ts",
+    "electron/preload.ts"
   ],
   "project": [
     "src/**/*.js",
-    "scripts/**/*.mjs"
+    "scripts/**/*.mjs",
+    "electron/**/*.ts"
   ],
   "ignoreDependencies": [
+    "electron",
     "k6"
   ]
 }
